@@ -1,3 +1,5 @@
+import { openingHoursSpecification } from "./storeHours";
+
 // Base Restaurant/LocalBusiness JSON-LD shared across pages.
 // Individual pages spread this and add page-specific fields (hasMap, hasMenu).
 export const restaurantSchema = {
@@ -18,12 +20,21 @@ export const restaurantSchema = {
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 48.305,
-    longitude: -116.534,
+    // Matches the pin of the site's Google Maps embed (contact/home map).
+    latitude: 48.3013996,
+    longitude: -116.5475036,
   },
+  hasMenu: "https://eastmeetswestfoods.co/menu",
+  sameAs: [
+    "https://www.facebook.com/people/East-Meets-West-Dumpling-Bar/61592584360042/",
+    "https://www.doordash.com/store/east-meets-west-dumpling-bar-ponderay-50685085/",
+  ],
   servesCuisine: ["Chinese", "Northern Chinese", "Dumplings"],
   priceRange: "$",
   telephone: "+1-208-627-6283",
+  // Derived from lib/storeHours.ts, the same source as the visible hours
+  // on /contact and in the footer. Closed days are left out.
+  openingHoursSpecification,
   areaServed: [
     { "@type": "City", name: "Sandpoint", containedInPlace: { "@type": "State", name: "Idaho" } },
     { "@type": "City", name: "Ponderay", containedInPlace: { "@type": "State", name: "Idaho" } },
