@@ -1,3 +1,5 @@
+import { storeHoursText } from "@/lib/storeHours";
+
 export type ContactDoc = {
   heading?: string | null;
   subtitle?: string | null;
@@ -57,6 +59,10 @@ export function ContactView({ contact }: { contact: ContactDoc }) {
                   </span>
                 </div>
               )}
+              <div className="visit-row">
+                <strong>Hours</strong>
+                <span>{storeHoursText}</span>
+              </div>
               {contact.blurb && <p className="muted-text contact-blurb">{contact.blurb}</p>}
               <p className="contact-doordash">
                 <a href="https://www.doordash.com/store/east-meets-west-dumpling-bar-ponderay-50685085/" target="_blank" rel="noopener noreferrer">

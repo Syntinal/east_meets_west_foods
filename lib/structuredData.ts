@@ -1,3 +1,5 @@
+import { openingHoursSpecification } from "./storeHours";
+
 // Base Restaurant/LocalBusiness JSON-LD shared across pages.
 // Individual pages spread this and add page-specific fields (hasMap, hasMenu).
 export const restaurantSchema = {
@@ -30,16 +32,9 @@ export const restaurantSchema = {
   servesCuisine: ["Chinese", "Northern Chinese", "Dumplings"],
   priceRange: "$",
   telephone: "+1-208-627-6283",
-  // Store hours: Mon 12-6 PM, Tue closed, Wed-Sat 12-6 PM, Sun closed.
-  // Closed days (Tuesday, Sunday) are simply left out.
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "12:00",
-      closes: "18:00",
-    },
-  ],
+  // Derived from lib/storeHours.ts, the same source as the visible hours
+  // on /contact and in the footer. Closed days are left out.
+  openingHoursSpecification,
   areaServed: [
     { "@type": "City", name: "Sandpoint", containedInPlace: { "@type": "State", name: "Idaho" } },
     { "@type": "City", name: "Ponderay", containedInPlace: { "@type": "State", name: "Idaho" } },

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { NavEntry } from "@/lib/navigation";
+import { storeHoursText } from "@/lib/storeHours";
 
 // address/phone come from the Contact global (fetched once in
 // app/(frontend)/layout.tsx) rather than being hardcoded here — previously
@@ -69,6 +70,8 @@ export default function Footer({
               &nbsp;&middot;&nbsp; <a className="footer-tel" href={telHref}>{phone}</a>
             </>
           )}
+          {" "}
+          &nbsp;&middot;&nbsp; <span className="footer-hours">Hours: {storeHoursText}</span>
         </p>
         <div className="footer-slim-bottom">
           <span>&copy; East Meets West LLC</span>
