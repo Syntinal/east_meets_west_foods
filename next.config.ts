@@ -34,6 +34,14 @@ const nextConfig: NextConfig = {
       // The old Visit page was merged into Contact — keep old links working.
       { source: "/visit.html", destination: "/contact", permanent: true },
       { source: "/visit", destination: "/contact", permanent: true },
+      // www -> bare domain, keeping the path and query string. statusCode 301
+      // (rather than `permanent: true`, which Next.js sends as a 308).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.eastmeetswestfoods.co" }],
+        destination: "https://eastmeetswestfoods.co/:path*",
+        statusCode: 301,
+      },
     ];
   },
 };

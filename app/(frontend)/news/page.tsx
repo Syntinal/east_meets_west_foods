@@ -20,11 +20,13 @@ export const metadata: Metadata = {
     title,
     description,
     url: "https://eastmeetswestfoods.co/news",
+    images: [{ url: "/assets/photos/dumplings-tray.jpeg", alt: "Freshly made dumplings at East Meets West" }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
+    images: ["/assets/photos/dumplings-tray.jpeg"],
   },
 };
 

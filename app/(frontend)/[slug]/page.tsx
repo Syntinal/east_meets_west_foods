@@ -36,7 +36,20 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const page = await getPage(slug);
   if (!page) return {};
 
-  const description = page.seo?.metaDescription ?? `${page.title} — East Meets West Dumplings Bar.`;
+  // Pages whose CMS "meta description" SEO field is empty fall back to a
+  // generic "<title> — <site>" string. These hand-written fallbacks (taken
+  // from each page's own content) are used only while that field is empty,
+  // so a description entered in the CMS still wins.
+  const fallbackDescriptions: Record<string, string> = {
+    "who-we-are":
+      "East Meets West serves some of the best dumpling and sauce combinations in North Idaho, with fast-food service and pricing, usually in five minutes or less.",
+    authentic:
+      "Our bao buns are made with authentic fermented Chinese old dough, a slightly sweet, tangy dough that blends perfectly with the pork or beef fillings.",
+  };
+  const description =
+    page.seo?.metaDescription ??
+    fallbackDescriptions[page.slug ?? slug] ??
+    `${page.title} — East Meets West Dumplings Bar.`;
   // Optional — every hardcoded page (Story, Sauce, FAQ, etc.) has a real
   // photo baked into its own openGraph.images; a self-service Page
   // previously had no equivalent at all, so sharing its link showed no

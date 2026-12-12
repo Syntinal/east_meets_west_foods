@@ -58,6 +58,11 @@ export function ContactView({ contact }: { contact: ContactDoc }) {
                 </div>
               )}
               {contact.blurb && <p className="muted-text contact-blurb">{contact.blurb}</p>}
+              <p className="contact-doordash">
+                <a href="https://www.doordash.com/store/east-meets-west-dumpling-bar-ponderay-50685085/" target="_blank" rel="noopener noreferrer">
+                  Order on DoorDash
+                </a>
+              </p>
             </div>
             <div className="visit-map">
               <iframe

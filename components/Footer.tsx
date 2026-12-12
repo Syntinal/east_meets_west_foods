@@ -81,6 +81,9 @@ export default function Footer({
                 React tree, so it should be a full page load rather than a
                 client-side transition. Goes to the simple /manage screens
                 (the owner's); developers reach /admin from there. */}
+            <a href="https://www.doordash.com/store/east-meets-west-dumpling-bar-ponderay-50685085/" target="_blank" rel="noopener noreferrer">
+              Order on DoorDash
+            </a>
             <a href="/manage">Admin</a>
           </nav>
           {SOCIAL_PLATFORMS.some((platform) => socialLinks[platform.key]) && (

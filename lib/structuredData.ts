@@ -18,9 +18,15 @@ export const restaurantSchema = {
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 48.305,
-    longitude: -116.534,
+    // Matches the pin of the site's Google Maps embed (contact/home map).
+    latitude: 48.3013996,
+    longitude: -116.5475036,
   },
+  hasMenu: "https://eastmeetswestfoods.co/menu",
+  sameAs: [
+    "https://www.facebook.com/people/East-Meets-West-Dumpling-Bar/61592584360042/",
+    "https://www.doordash.com/store/east-meets-west-dumpling-bar-ponderay-50685085/",
+  ],
   servesCuisine: ["Chinese", "Northern Chinese", "Dumplings"],
   priceRange: "$",
   telephone: "+1-208-627-6283",
